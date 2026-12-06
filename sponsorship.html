@@ -166,6 +166,37 @@
 
     .outreach-copy p + p { margin-top: 1rem; }
 
+    .other-support {
+      max-width: 1080px;
+      margin: 3rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .support-card {
+      padding: 1.8rem;
+      border: 1px solid var(--line);
+      border-top: 6px solid var(--teal);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      box-shadow: var(--shadow);
+    }
+
+    .support-card.ideas { border-top-color: var(--clay); }
+
+    .support-card h2 {
+      margin-bottom: 0.7rem;
+      font-family: 'Sora', sans-serif;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+    }
+
+    .support-card p {
+      color: var(--ink-soft);
+      line-height: 1.75;
+    }
+
     .sponsor-cta {
       max-width: 900px;
       margin: 3rem auto 0;
@@ -198,6 +229,7 @@
       .swipe-hint { display: block; }
       .tier-table .benefit { width: 220px; min-width: 220px; }
       .outreach-copy { padding: 1.5rem; }
+      .other-support { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -287,6 +319,17 @@
         </tbody>
       </table>
     </div>
+
+    <section class="other-support" aria-label="Other ways to support">
+      <article class="support-card">
+        <h2>Donate Directly</h2>
+        <p>Every contribution helps, no matter the size. We accept direct donations through GoFundMe or any other method that works for you. Reach out and we&rsquo;ll make it easy.</p>
+      </article>
+      <article class="support-card ideas">
+        <h2>Have Another Idea?</h2>
+        <p>We&rsquo;re open to promotional ideas, custom partnerships, and other ways to work together beyond the tiers above. If you have something in mind, we&rsquo;d love to hear it.</p>
+      </article>
+    </section>
 
     <section class="sponsor-cta">
       <h2>Become a Sponsor</h2>
