@@ -154,12 +154,17 @@
 
       const { data: photos, error } = await db
         .from('photos')
-        .select('path, caption, taken_on')
-        .order('taken_on', { ascending: false, nullsFirst: false })
-        .order('created_at', { ascending: false });
+        .select('id, path, caption, taken_on, created_at');
 
       if (error) { console.error('Could not load photos:', error); return; }
       if (!photos.length) return;
+
+      // Newest first: by date taken, or by upload date when no date was given.
+      const sortDate = photo => photo.taken_on || photo.created_at.slice(0, 10);
+      photos.sort((a, b) =>
+        sortDate(b).localeCompare(sortDate(a)) ||
+        b.created_at.localeCompare(a.created_at) ||
+        b.id - a.id);
 
       emptyState.hidden = true;
       photos.forEach(photo => {
