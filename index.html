@@ -3,14 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Master Arts Festivals — NASA SLI Rocketry</title>
+  <title>Master Arts Festivals — NASA SLI Rocketry &amp; Youth STEM</title>
+  <meta name="description" content="Master Arts Festivals is a nonprofit with a NASA Student Launch Initiative rocketry team and youth STEM education programs." />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .team-section {
+    .team-section,
+    .mission-section {
       max-width: 980px;
       margin: 0 auto;
     }
+
+    .mission-section { margin-bottom: 4rem; }
+
+    .mission-section .btn { margin-top: 1.3rem; }
 
     .team-grid {
       display: grid;
@@ -99,6 +105,7 @@
     }
 
     @media (max-width: 760px) {
+      .home-header { background-size: cover; }
     }
   </style>
 </head>
@@ -109,6 +116,7 @@
     <ul>
       <li><a href="index.html" class="active">Home</a></li>
       <li><a href="about.html">About</a></li>
+      <li><a href="programs.html">Programs</a></li>
       <li><a href="photos.html">Photos</a></li>
       <li><a href="sponsorship.html">Sponsors</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -119,10 +127,28 @@
    
     <div class="home-logo"><img src="Logo.png" alt="Master Arts Festivals logo" /></div>
     <h1 class="page-title">Master <span>Arts Festivals</span></h1>
-    <p class="page-sub">Master Arts Festivals is a student rocketry team preparing for the NASA Student Launch Initiative, where we design, test, and fly high-powered rockets.</p>
+    <p class="page-sub">Master Arts Festivals is a nonprofit with a student rocketry team preparing for the NASA Student Launch Initiative. We design, test, and fly high-powered rockets, and share what we learn through youth STEM education.</p>
   </div>
 
   <div class="content">
+    <section class="mission-section">
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Our Mission</h2>
+
+      <div class="bento">
+        <article class="card wide">
+          <h3>NASA Student Launch Initiative</h3>
+          <p>Our main focus. Our student team takes a high-powered rocket from design through building, testing, and launch, gaining real experience in engineering, safety, and teamwork.</p>
+          <a class="btn btn-primary" href="about.html#nasa-sli">About NASA SLI</a>
+        </article>
+        <article class="card">
+          <h3>Youth STEM Education</h3>
+          <p>We bring rocketry, science, and engineering to young people through enrichment programs and community outreach.</p>
+          <a class="btn btn-ghost" href="programs.html">Our Programs</a>
+        </article>
+      </div>
+    </section>
+
     <section class="team-section">
       <p class="section-label">Our Team</p>
       <h2 class="section-title">Meet the Crew</h2>
@@ -188,7 +214,7 @@
   </div>
 
   <footer>
-    <p><strong>Master Arts Festivals</strong> NASA SLI Rocketry Team</p>
+    <p><strong>Master Arts Festivals</strong> NASA SLI Rocketry &amp; Youth STEM Nonprofit</p>
     <a href="login.html" class="admin-login-btn">Admin Login</a>
   </footer>
 

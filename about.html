@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About NASA SLI — Master Arts Festivals Rocketry</title>
+  <title>About — Master Arts Festivals NASA SLI Rocketry &amp; Youth STEM</title>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
@@ -16,6 +16,12 @@
       background: var(--bg-soft);
       box-shadow: var(--shadow);
     }
+
+    .about-section + .about-section { margin-top: 1.5rem; }
+
+    #nasa-sli { scroll-margin-top: 7rem; }
+
+    .about-section .btn { margin-top: 1.5rem; }
 
     .about-section h2 {
       margin-bottom: 1rem;
@@ -43,6 +49,7 @@
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html" class="active">About</a></li>
+      <li><a href="programs.html">Programs</a></li>
       <li><a href="photos.html">Photos</a></li>
       <li><a href="sponsorship.html">Sponsors</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -50,11 +57,19 @@
   </nav>
 
   <header class="page-header subpage-header">
-    <h1 class="page-title">About <span>NASA SLI</span></h1>
+    <h1 class="page-title">About Us</h1>
   </header>
 
   <main class="content">
     <section class="about-section">
+      <p class="section-label">Our Nonprofit</p>
+      <h2>Who We Are</h2>
+      <p>Master Arts Festivals is a nonprofit based in Orange County. At the center of our work is our student rocketry team, which is preparing for the NASA Student Launch Initiative.</p>
+      <p>Alongside the team, we run youth education and enrichment programs in rocketry, science, and engineering. What our students learn by building rockets, they share with younger students and the community.</p>
+      <a class="btn btn-primary" href="programs.html">See Our Programs</a>
+    </section>
+
+    <section class="about-section" id="nasa-sli">
       <p class="section-label">NASA Student Launch Initiative</p>
       <h2>What Is NASA SLI?</h2>
       <p>The NASA Student Launch Initiative (SLI) is a hands-on engineering challenge where students design, build, test, and fly high-powered rockets.</p>
@@ -63,7 +78,7 @@
   </main>
 
   <footer>
-    <p><strong>Master Arts Festivals</strong> NASA SLI Rocketry Team</p>
+    <p><strong>Master Arts Festivals</strong> NASA SLI Rocketry &amp; Youth STEM Nonprofit</p>
     <a href="login.html" class="admin-login-btn">Admin Login</a>
   </footer>
 
