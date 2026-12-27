@@ -61,7 +61,8 @@
 			font-size: 0.64rem;
 		}
 
-		.form-group input {
+		.form-group input,
+		.form-group select {
 			width: 100%;
 			background: #ffffff;
 			border: 1px solid var(--line);
@@ -74,7 +75,8 @@
 			transition: border-color 0.2s, box-shadow 0.2s;
 		}
 
-		.form-group input:focus {
+		.form-group input:focus,
+		.form-group select:focus {
 			border-color: rgba(31,136,200,0.55);
 			box-shadow: 0 0 0 3px rgba(31,136,200,0.15);
 		}
@@ -362,7 +364,7 @@
 				<div>
 					<p class="login-eyebrow">Team Portal</p>
 					<h1 class="login-title">Add Photos</h1>
-					<p class="login-sub">Signed in as <strong id="user-email"></strong>. Photos appear on the <a href="photos.html">Photos page</a> right away.</p>
+					<p class="login-sub">Signed in as <strong id="user-email"></strong>. Photos appear on the site right away.</p>
 				</div>
 				<button class="btn btn-ghost" id="sign-out" type="button">Sign Out</button>
 			</div>
@@ -370,9 +372,19 @@
 			<form id="upload-form">
 				<label class="drop-zone" id="drop-zone">
 					<strong>Choose photos or drag them here</strong>
-					<span id="file-summary">JPG, PNG, or WebP. Large photos are shrunk automatically.</span>
+					<span id="file-summary">JPG, PNG, or WebP (not PDF). Large photos are shrunk automatically.</span>
 					<input id="files" type="file" accept="image/*" multiple />
 				</label>
+
+				<div class="form-group">
+					<label for="placement">Where should these go?</label>
+					<select id="placement">
+						<option value="">Photos page only</option>
+						<option value="home-team/">Home page: team photos</option>
+						<option value="diagrams/">Home page: rocket diagrams</option>
+						<option value="outreach/">Programs page: outreach photos</option>
+					</select>
+				</div>
 
 				<div class="form-row">
 					<div class="form-group">
@@ -392,7 +404,8 @@
 
 			<p class="message" id="upload-message" hidden></p>
 
-			<h2 class="manage-title">Gallery Photos</h2>
+			<h2 class="manage-title">Uploaded Photos</h2>
+			<p class="manage-sub">Team and outreach photos also show on the Photos page. To move a photo, delete it and upload it again in the right place.</p>
 			<div class="manage-grid" id="manage-grid"></div>
 			<p class="login-sub" id="manage-empty" hidden>No photos yet.</p>
 
@@ -467,7 +480,7 @@
 			selectedFiles = [...files].filter(f => f.type.startsWith('image/'));
 			document.getElementById('file-summary').textContent = selectedFiles.length
 				? `${selectedFiles.length} photo${selectedFiles.length === 1 ? '' : 's'} selected`
-				: 'JPG, PNG, or WebP. Large photos are shrunk automatically.';
+				: 'JPG, PNG, or WebP (not PDF). Large photos are shrunk automatically.';
 			uploadBtn.disabled = !selectedFiles.length;
 		}
 
@@ -484,16 +497,20 @@
 
 		// Shrink big phone photos (to 2000px for the gallery by default) so pages load fast
 		// and stay inside Supabase's free storage. Falls back to the original file.
-		async function shrink(file, maxSize = 2000) {
-			if (file.type === 'image/gif') return file;
+		// PNG diagrams stay PNG so thin lines and small text stay sharp.
+		async function shrink(file, maxSize = 2000, type = 'image/jpeg') {
+			if (file.type === 'image/gif' || file.type === 'image/svg+xml') return file;
 			try {
 				const bitmap = await createImageBitmap(file);
 				const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
 				const canvas = document.createElement('canvas');
 				canvas.width = Math.round(bitmap.width * scale);
 				canvas.height = Math.round(bitmap.height * scale);
-				canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-				const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.85));
+				const ctx = canvas.getContext('2d');
+				ctx.fillStyle = '#ffffff'; // see-through areas would turn black in a JPEG
+				ctx.fillRect(0, 0, canvas.width, canvas.height);
+				ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+				const blob = await new Promise(resolve => canvas.toBlob(resolve, type, 0.85));
 				return blob || file;
 			} catch {
 				return file;
@@ -506,15 +523,17 @@
 			e.preventDefault();
 			const caption = document.getElementById('caption').value.trim() || null;
 			const takenOn = document.getElementById('taken-on').value || null;
+			const folder = document.getElementById('placement').value;
 			uploadBtn.disabled = true;
 
 			let done = 0;
 			const failed = [];
 			for (const file of selectedFiles) {
 				showMessage('upload-message', `Uploading ${done + 1} of ${selectedFiles.length}…`, 'info');
-				const blob = await shrink(file);
+				const keepPng = folder === 'diagrams/' && file.type === 'image/png';
+				const blob = await (keepPng ? shrink(file, 2400, 'image/png') : shrink(file));
 				const ext = blob.type === 'image/jpeg' ? 'jpg' : (file.name.split('.').pop() || 'jpg').toLowerCase();
-				const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+				const path = `${folder}${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
 				const upload = await db.storage.from(PHOTO_BUCKET).upload(path, blob, { contentType: blob.type || file.type });
 				const insert = upload.error ? upload : await db.from('photos').insert({ path, caption, taken_on: takenOn });
@@ -560,14 +579,15 @@
 				img.loading = 'lazy';
 
 				const label = document.createElement('p');
-				label.textContent = photo.caption || formatDate(photo.taken_on) || 'No caption';
+				const place = { 'home-team': 'Home', diagrams: 'Diagram', outreach: 'Outreach' }[photo.path.split('/')[0]];
+				label.textContent = (place ? `${place}: ` : '') + (photo.caption || formatDate(photo.taken_on) || 'No caption');
 
 				const del = document.createElement('button');
 				del.className = 'delete-btn';
 				del.type = 'button';
 				del.textContent = 'Delete';
 				del.addEventListener('click', async () => {
-					if (!confirm('Delete this photo from the gallery?')) return;
+					if (!confirm('Delete this photo from the website?')) return;
 					await db.storage.from(PHOTO_BUCKET).remove([photo.path]);
 					const { error } = await db.from('photos').delete().eq('id', photo.id);
 					if (error) return showMessage('upload-message', 'Couldn’t delete that photo.', 'error');

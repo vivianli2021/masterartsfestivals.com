@@ -1,0 +1,82 @@
+/* Photo cards and full-screen viewer, shared by Home, Programs, and Photos. */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.2rem;
+}
+
+.gallery-item {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--shadow);
+  cursor: zoom-in;
+  transition: transform 0.25s;
+}
+
+.gallery-item:hover { transform: translateY(-4px); }
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery-item figcaption {
+  padding: 0.8rem 1rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.gallery-item figcaption small {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 2rem;
+  background: rgba(10, 34, 52, 0.92);
+  cursor: zoom-out;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox img {
+  max-width: 100%;
+  max-height: calc(100vh - 7rem);
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.lightbox p { color: #e5f1fb; text-align: center; }
+
+.photos-soon {
+  padding: 2.6rem 1.5rem;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--ink-soft);
+  line-height: 1.7;
+  text-align: center;
+}
+
+[hidden] { display: none !important; }

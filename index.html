@@ -7,14 +7,105 @@
   <meta name="description" content="Master Arts Festivals is a nonprofit with a NASA Student Launch Initiative rocketry team and youth STEM education programs." />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="gallery.css" />
   <style>
+    .about-team,
+    .rocket-section,
     .team-section,
     .mission-section {
       max-width: 980px;
       margin: 0 auto;
     }
 
+    .rocket-section,
     .mission-section { margin-bottom: 4rem; }
+
+    .about-team {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2.6rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+
+    .about-team .section-title { margin-bottom: 1rem; }
+
+    .about-team-text p:not(.section-label) {
+      margin-bottom: 1rem;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+
+    .team-photos { min-width: 0; }
+
+    .team-photo-main {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--bg-soft);
+      box-shadow: var(--shadow);
+      color: var(--ink-soft);
+      font: inherit;
+      cursor: zoom-in;
+    }
+
+    .team-photo-main:disabled { cursor: default; }
+
+    .team-photo-main img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+    }
+
+    .team-thumbs {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+      padding: 3px;
+      overflow-x: auto;
+    }
+
+    .team-thumbs button {
+      flex: 0 0 84px;
+      height: 58px;
+      padding: 0;
+      overflow: hidden;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      background: none;
+      opacity: 0.7;
+      cursor: pointer;
+    }
+
+    .team-thumbs button.current { border-color: var(--teal); opacity: 1; }
+
+    .team-thumbs img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Diagrams show whole, never cropped. */
+    .diagram-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+    }
+
+    .diagram-grid .gallery-item img {
+      aspect-ratio: auto;
+      height: auto;
+      max-height: 560px;
+      padding: 1rem;
+      background: #ffffff;
+      object-fit: contain;
+    }
 
     .mission-section .btn { margin-top: 1.3rem; }
 
@@ -106,6 +197,7 @@
 
     @media (max-width: 760px) {
       .home-header { background-size: cover; }
+      .about-team { grid-template-columns: 1fr; gap: 1.6rem; }
     }
   </style>
 </head>
@@ -131,6 +223,27 @@
   </div>
 
   <div class="content">
+    <section class="about-team">
+      <div class="team-photos">
+        <button class="team-photo-main" id="team-photo-main" type="button" disabled>Team photos coming soon</button>
+        <div class="team-thumbs" id="team-thumbs" hidden></div>
+      </div>
+      <div class="about-team-text">
+        <p class="section-label">About Us</p>
+        <h2 class="section-title">Who We Are</h2>
+        <p>We&rsquo;re a student rocketry team based in Orange County, preparing for the NASA Student Launch Initiative. We design, build, test, and fly high-powered rockets together.</p>
+        <p>We also teach elementary and middle school students about rocketry, sharing what we learn by building rockets ourselves.</p>
+        <a class="btn btn-primary" href="about.html">More About Us</a>
+      </div>
+    </section>
+
+    <section class="rocket-section">
+      <p class="section-label">Our Design</p>
+      <h2 class="section-title">Our Rocket</h2>
+      <div class="gallery-grid diagram-grid" id="diagrams"></div>
+      <p class="photos-soon" id="diagrams-empty">Diagrams of our rocket are coming soon.</p>
+    </section>
+
     <section class="mission-section">
       <p class="section-label">What We Do</p>
       <h2 class="section-title">Our Mission</h2>
@@ -220,6 +333,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="supabase-config.js"></script>
+  <script src="gallery.js"></script>
   <script>
     // Headshots and bios saved on the Admin Login page replace the defaults above.
     const findCard = name => [...document.querySelectorAll('.team-card')]
@@ -252,6 +366,49 @@
       });
     }
 
+    // Big photo with thumbnails under it. Clicking the big one opens it full screen.
+    function showTeamPhotos(photos) {
+      if (!photos.length) return;
+      const main = document.getElementById('team-photo-main');
+      const thumbs = document.getElementById('team-thumbs');
+      const makeImg = (photo, alt) => {
+        const img = document.createElement('img');
+        img.src = photoUrl(photo.path);
+        img.alt = alt;
+        return img;
+      };
+
+      const select = index => {
+        main.replaceChildren(makeImg(photos[index], photos[index].caption || 'Our team'));
+        main.onclick = () => openLightbox(photos[index], 'Our team');
+        [...thumbs.children].forEach((thumb, i) => {
+          thumb.classList.toggle('current', i === index);
+          thumb.setAttribute('aria-pressed', i === index);
+        });
+      };
+
+      photos.forEach((photo, i) => {
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.setAttribute('aria-label', `Show team photo ${i + 1}`);
+        thumb.appendChild(makeImg(photo, ''));
+        thumb.addEventListener('click', () => select(i));
+        thumbs.appendChild(thumb);
+      });
+
+      main.disabled = false;
+      thumbs.hidden = photos.length < 2;
+      select(0);
+    }
+
+    fetchPhotos().then(photos => {
+      showTeamPhotos(photos.filter(isTeamPhoto));
+      showPhotoGrid(
+        document.getElementById('diagrams'),
+        document.getElementById('diagrams-empty'),
+        photos.filter(isDiagram),
+        'Rocket diagram');
+    });
     loadHeadshots();
     loadBios();
   </script>

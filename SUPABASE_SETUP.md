@@ -122,8 +122,10 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOi...';
 ## Adding photos
 
 1. Click **Admin Login** at the bottom of any page and sign in.
-2. Drag in photos, add an optional caption and date, and click **Upload Photos**.
-3. They show up on the Photos page right away. You can delete photos from the same screen.
+2. Drag in photos and pick where they go: the Photos page, the Home page (team photos or rocket
+   diagrams), or the Programs page (outreach photos).
+3. Add an optional caption and date, and click **Upload Photos**.
+4. They show up right away. Team and outreach photos also appear on the Photos page; diagrams don't. You can delete photos from the same screen.
 
 ## Changing team photos and bios
 

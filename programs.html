@@ -7,6 +7,7 @@
   <meta name="description" content="Master Arts Festivals teaches elementary and middle school students about rocketry, science, and engineering." />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="gallery.css" />
   <style>
     .programs-section {
       max-width: 980px;
@@ -20,6 +21,11 @@
       margin-bottom: 2.3rem;
       color: var(--ink-soft);
       line-height: 1.8;
+    }
+
+    .outreach-section {
+      max-width: 980px;
+      margin: 3.5rem auto 0;
     }
 
     .programs-cta {
@@ -91,6 +97,13 @@
       </div>
     </section>
 
+    <section class="outreach-section">
+      <p class="section-label">Outreach Photos</p>
+      <h2 class="section-title">Teaching Rocketry</h2>
+      <div class="gallery-grid" id="outreach-photos"></div>
+      <p class="photos-soon" id="outreach-empty">Photos from our outreach are coming soon.</p>
+    </section>
+
     <section class="programs-cta">
       <h2>Work With Us</h2>
       <p>Part of an elementary school, middle school, or youth group? We&rsquo;d love to hear from you.</p>
@@ -102,6 +115,17 @@
     <p><strong>Master Arts Festivals</strong> NASA SLI Rocketry &amp; Youth STEM Nonprofit</p>
     <a href="login.html" class="admin-login-btn">Admin Login</a>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="gallery.js"></script>
+  <script>
+    fetchPhotos().then(photos => showPhotoGrid(
+      document.getElementById('outreach-photos'),
+      document.getElementById('outreach-empty'),
+      photos.filter(isOutreach),
+      'Outreach photo'));
+  </script>
 
 </body>
 </html>
