@@ -5,91 +5,81 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Master Arts Festivals — NASA SLI Rocketry &amp; Youth STEM</title>
   <meta name="description" content="Master Arts Festivals is a nonprofit with a NASA Student Launch Initiative rocketry team and youth STEM education programs." />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="gallery.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="gallery.css?v=2" />
   <style>
-    .about-team,
-    .rocket-section,
-    .team-section,
-    .mission-section {
-      max-width: 980px;
-      margin: 0 auto;
+    .home-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: min(78vh, 860px);
+      background:
+        linear-gradient(rgba(20, 41, 74, 0.5), rgba(20, 41, 74, 0.72)),
+        url('rocket.webp') 0 60% / 165% auto no-repeat var(--navy);
     }
 
-    .rocket-section,
-    .mission-section { margin-bottom: 4rem; }
+    .home-header .page-title { font-size: clamp(2.6rem, 6vw, 4.2rem); }
+
+    .home-logo {
+      width: clamp(140px, 16vw, 200px);
+      aspect-ratio: 1;
+      margin-bottom: 1.6rem;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .home-logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.25);
+    }
+
+    .content > section + section { margin-top: 5rem; }
 
     .about-team {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
-      gap: 2.6rem;
+      gap: 3.5rem;
       align-items: center;
-      margin-bottom: 4rem;
     }
 
-    .about-team .section-title { margin-bottom: 1rem; }
+    .about-team .section-title { margin-bottom: 1.3rem; }
 
-    .about-team-text p:not(.section-label) {
-      margin-bottom: 1rem;
+    .about-team-text p {
+      margin-bottom: 1.1rem;
       color: var(--ink-soft);
-      line-height: 1.8;
+      font-size: 1.05rem;
+      line-height: 1.75;
     }
 
-    .team-photos { min-width: 0; }
+    .about-team-text .btn { margin-top: 0.4rem; }
 
-    .team-photo-main {
+    .team-photo {
       display: grid;
       place-items: center;
       width: 100%;
       aspect-ratio: 3 / 2;
       padding: 0;
       overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--bg-soft);
-      box-shadow: var(--shadow);
+      border: none;
+      border-radius: 10px;
+      background: var(--tint);
       color: var(--ink-soft);
       font: inherit;
       cursor: zoom-in;
     }
 
-    .team-photo-main:disabled { cursor: default; }
+    .team-photo:disabled { cursor: default; }
 
-    .team-photo-main img {
+    .team-photo img {
       display: block;
       width: 100%;
       height: 100%;
       min-height: 0;
-      object-fit: cover;
-    }
-
-    .team-thumbs {
-      display: flex;
-      gap: 0.6rem;
-      margin-top: 0.8rem;
-      padding: 3px;
-      overflow-x: auto;
-    }
-
-    .team-thumbs button {
-      flex: 0 0 84px;
-      height: 58px;
-      padding: 0;
-      overflow: hidden;
-      border: 2px solid transparent;
-      border-radius: 10px;
-      background: none;
-      opacity: 0.7;
-      cursor: pointer;
-    }
-
-    .team-thumbs button.current { border-color: var(--teal); opacity: 1; }
-
-    .team-thumbs img {
-      display: block;
-      width: 100%;
-      height: 100%;
       object-fit: cover;
     }
 
@@ -103,7 +93,6 @@
       height: auto;
       max-height: 560px;
       padding: 1rem;
-      background: #ffffff;
       object-fit: contain;
     }
 
@@ -112,33 +101,22 @@
     .team-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.2rem;
+      gap: 2.5rem 1.5rem;
     }
 
-    .team-card {
-      min-width: 0;
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      padding: 1.4rem;
-    }
+    .team-card { min-width: 0; }
 
     .member-photo {
-      height: 190px;
-      border-radius: 14px;
-      border: 1px dashed var(--line);
-      background: color-mix(in srgb, var(--bg-soft) 70%, transparent);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Sora', sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
+      height: 250px;
       margin-bottom: 1rem;
       overflow: hidden;
+      border-radius: 10px;
+      background: var(--tint);
+      color: var(--ink-soft);
+      font-size: 0.9rem;
     }
 
     .member-photo img {
@@ -154,57 +132,45 @@
       object-position: center 22%;
     }
 
-    .home-logo {
-      width: clamp(150px, 23vw, 280px);
-      aspect-ratio: 1;
-      margin: 0 auto 1.2rem;
-      border-radius: 50%;
-      box-shadow: 0 10px 24px rgba(5, 22, 37, 0.38);
-      overflow: hidden;
-    }
-
-    .home-logo img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.25);
-    }
-
-    .home-header { background-size: 120% auto; }
-
     .team-card h3 {
-      font-family: 'Sora', sans-serif;
-      font-size: 0.95rem;
-      color: var(--ink);
-      margin-bottom: 0.35rem;
+      color: var(--navy);
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
     }
 
     .team-role {
-      font-family: 'Sora', sans-serif;
-      font-size: 0.66rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--clay);
-      margin-bottom: 0.75rem;
+      margin: 0.15rem 0 0.6rem;
+      color: var(--orange);
+      font-size: 0.92rem;
+      font-weight: 600;
     }
 
     .team-card p {
       color: var(--ink-soft);
-      line-height: 1.7;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    @media (min-width: 1600px) {
+      .home-header { background-size: 150% auto; background-position: 0 40%; }
+    }
+
+    @media (max-width: 1000px) {
+      .home-header { background-size: cover; background-position: center; }
     }
 
     @media (max-width: 760px) {
-      .home-header { background-size: cover; }
-      .about-team { grid-template-columns: 1fr; gap: 1.6rem; }
+      .home-header { min-height: 0; }
+      .about-team { grid-template-columns: 1fr; gap: 2rem; }
+      .content > section + section { margin-top: 3.5rem; }
     }
   </style>
 </head>
 <body>
 
   <nav>
-    <a class="nav-logo" href="index.html">Master <span>Arts</span> Festivals</a>
+    <a class="nav-logo" href="index.html"><img src="Logo.png" alt="" />Master Arts Festivals</a>
     <ul>
       <li><a href="index.html" class="active">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -218,18 +184,14 @@
   <div class="page-header home-header">
    
     <div class="home-logo"><img src="Logo.png" alt="Master Arts Festivals logo" /></div>
-    <h1 class="page-title">Master <span>Arts Festivals</span></h1>
+    <h1 class="page-title">Master Arts Festivals</h1>
     <p class="page-sub">Master Arts Festivals is a nonprofit with a student rocketry team preparing for the NASA Student Launch Initiative. We design, test, and fly high-powered rockets, and share what we learn through youth STEM education.</p>
   </div>
 
   <div class="content">
     <section class="about-team">
-      <div class="team-photos">
-        <button class="team-photo-main" id="team-photo-main" type="button" disabled>Team photos coming soon</button>
-        <div class="team-thumbs" id="team-thumbs" hidden></div>
-      </div>
+      <button class="team-photo" id="team-photo" type="button" aria-label="View team photo" disabled></button>
       <div class="about-team-text">
-        <p class="section-label">About Us</p>
         <h2 class="section-title">Who We Are</h2>
         <p>We&rsquo;re a student rocketry team based in Orange County, preparing for the NASA Student Launch Initiative. We design, build, test, and fly high-powered rockets together.</p>
         <p>We also teach elementary and middle school students about rocketry, sharing what we learn by building rockets ourselves.</p>
@@ -238,14 +200,12 @@
     </section>
 
     <section class="rocket-section">
-      <p class="section-label">Our Design</p>
       <h2 class="section-title">Our Rocket</h2>
       <div class="gallery-grid diagram-grid" id="diagrams"></div>
       <p class="photos-soon" id="diagrams-empty">Diagrams of our rocket are coming soon.</p>
     </section>
 
     <section class="mission-section">
-      <p class="section-label">What We Do</p>
       <h2 class="section-title">Our Mission</h2>
 
       <div class="bento">
@@ -263,7 +223,6 @@
     </section>
 
     <section class="team-section">
-      <p class="section-label">Our Team</p>
       <h2 class="section-title">Meet the Crew</h2>
 
       <div class="team-grid">
@@ -366,43 +325,25 @@
       });
     }
 
-    // Big photo with thumbnails under it. Clicking the big one opens it full screen.
-    function showTeamPhotos(photos) {
-      if (!photos.length) return;
-      const main = document.getElementById('team-photo-main');
-      const thumbs = document.getElementById('team-thumbs');
-      const makeImg = (photo, alt) => {
-        const img = document.createElement('img');
-        img.src = photoUrl(photo.path);
-        img.alt = alt;
-        return img;
-      };
-
-      const select = index => {
-        main.replaceChildren(makeImg(photos[index], photos[index].caption || 'Our team'));
-        main.onclick = () => openLightbox(photos[index], 'Our team');
-        [...thumbs.children].forEach((thumb, i) => {
-          thumb.classList.toggle('current', i === index);
-          thumb.setAttribute('aria-pressed', i === index);
-        });
-      };
-
-      photos.forEach((photo, i) => {
-        const thumb = document.createElement('button');
-        thumb.type = 'button';
-        thumb.setAttribute('aria-label', `Show team photo ${i + 1}`);
-        thumb.appendChild(makeImg(photo, ''));
-        thumb.addEventListener('click', () => select(i));
-        thumbs.appendChild(thumb);
-      });
-
-      main.disabled = false;
-      thumbs.hidden = photos.length < 2;
-      select(0);
+    // One team photo: the newest one uploaded to "Home page: team photo" on the Admin
+    // Login page, or the newest gallery photo captioned "Team Photo" if there isn't one.
+    function showTeamPhoto(photos) {
+      const photo = photos.find(p => p.path.startsWith(PHOTO_FOLDERS.team)) || photos.find(isTeamPhoto);
+      const frame = document.getElementById('team-photo');
+      if (!photo) {
+        frame.textContent = 'Team photo coming soon';
+        return;
+      }
+      const img = document.createElement('img');
+      img.src = photoUrl(photo.path);
+      img.alt = photo.caption || 'Our team';
+      frame.replaceChildren(img);
+      frame.disabled = false;
+      frame.addEventListener('click', () => openLightbox(photo, 'Our team'));
     }
 
     fetchPhotos().then(photos => {
-      showTeamPhotos(photos.filter(isTeamPhoto));
+      showTeamPhoto(photos);
       showPhotoGrid(
         document.getElementById('diagrams'),
         document.getElementById('diagrams-empty'),

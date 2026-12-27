@@ -4,38 +4,29 @@
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>Admin Login — Master Arts Festivals Rocketry</title>
-	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
-	<link rel="stylesheet" href="style.css" />
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="style.css?v=2" />
 	<style>
 		.login-wrap {
-			min-height: 100vh;
+			flex: 1;
 			display: grid;
 			place-items: center;
-			padding: 8.5rem 1.2rem 2.4rem;
+			padding: 3rem 1.2rem;
 		}
 
 		.login-panel {
 			width: min(460px, 100%);
-			background: color-mix(in srgb, var(--surface) 92%, transparent);
+			background: #ffffff;
 			border: 1px solid var(--line);
-			border-radius: 20px;
-			box-shadow: var(--shadow);
+			border-radius: 10px;
 			padding: 2rem;
 		}
 
 		.login-panel.wide { width: min(880px, 100%); }
 
-		.login-eyebrow {
-			font-family: 'Sora', sans-serif;
-			font-size: 0.64rem;
-			letter-spacing: 0.2em;
-			text-transform: uppercase;
-			color: var(--clay);
-			margin-bottom: 0.65rem;
-		}
-
 		.login-title {
-			font-family: 'Sora', sans-serif;
+			font-family: var(--serif);
+			font-weight: 400;
 			font-size: 1.7rem;
 			line-height: 1.15;
 			margin-bottom: 0.5rem;
@@ -54,11 +45,9 @@
 		.form-group label {
 			display: block;
 			margin-bottom: 0.45rem;
-			font-family: 'Sora', sans-serif;
-			text-transform: uppercase;
-			letter-spacing: 0.12em;
+			font-family: var(--sans);
 			color: var(--ink-soft);
-			font-size: 0.64rem;
+			font-size: 0.82rem;
 		}
 
 		.form-group input,
@@ -66,10 +55,10 @@
 			width: 100%;
 			background: #ffffff;
 			border: 1px solid var(--line);
-			border-radius: 12px;
+			border-radius: 8px;
 			padding: 0.72rem 0.95rem;
 			color: var(--ink);
-			font-family: 'Manrope', sans-serif;
+			font-family: var(--sans);
 			font-size: 0.92rem;
 			outline: none;
 			transition: border-color 0.2s, box-shadow 0.2s;
@@ -77,8 +66,8 @@
 
 		.form-group input:focus,
 		.form-group select:focus {
-			border-color: rgba(31,136,200,0.55);
-			box-shadow: 0 0 0 3px rgba(31,136,200,0.15);
+			border-color: rgba(20,41,74,0.55);
+			box-shadow: 0 0 0 3px rgba(20,41,74,0.15);
 		}
 
 		.form-row {
@@ -104,13 +93,13 @@
 		.message {
 			margin-top: 1rem;
 			padding: 0.75rem 1rem;
-			border-radius: 12px;
+			border-radius: 8px;
 			font-size: 0.9rem;
 			line-height: 1.5;
 		}
 
 		.message.error { background: rgba(201,122,74,0.14); color: #8d4a22; }
-		.message.info { background: rgba(31,136,200,0.12); color: var(--teal-deep); }
+		.message.info { background: rgba(20,41,74,0.12); color: var(--navy); }
 
 		.panel-top {
 			display: flex;
@@ -124,9 +113,9 @@
 			display: block;
 			padding: 2.2rem 1rem;
 			margin-bottom: 1rem;
-			border: 2px dashed rgba(31,136,200,0.4);
-			border-radius: 16px;
-			background: rgba(255,255,255,0.55);
+			border: 2px dashed rgba(20,41,74,0.4);
+			border-radius: 10px;
+			background: var(--tint);
 			text-align: center;
 			color: var(--ink-soft);
 			cursor: pointer;
@@ -136,13 +125,13 @@
 		.drop-zone:hover,
 		.drop-zone.dragging {
 			background: #ffffff;
-			border-color: var(--teal);
+			border-color: var(--navy);
 		}
 
 		.drop-zone strong {
 			display: block;
-			font-family: 'Sora', sans-serif;
-			color: var(--teal-deep);
+			font-family: var(--sans);
+			color: var(--navy);
 			margin-bottom: 0.3rem;
 		}
 
@@ -150,9 +139,8 @@
 
 		.manage-title {
 			margin: 2.2rem 0 1rem;
-			font-family: 'Sora', sans-serif;
+			font-family: var(--sans);
 			font-size: 1rem;
-			text-transform: uppercase;
 			color: var(--ink);
 		}
 
@@ -166,7 +154,7 @@
 			position: relative;
 			overflow: hidden;
 			border: 1px solid var(--line);
-			border-radius: 12px;
+			border-radius: 8px;
 			background: #ffffff;
 		}
 
@@ -192,13 +180,11 @@
 			right: 0.4rem;
 			padding: 0.3rem 0.6rem;
 			border: none;
-			border-radius: 999px;
+			border-radius: 6px;
 			background: rgba(23,56,79,0.8);
 			color: #ffffff;
-			font-family: 'Sora', sans-serif;
-			font-size: 0.62rem;
-			letter-spacing: 0.08em;
-			text-transform: uppercase;
+			font-family: var(--sans);
+			font-size: 0.82rem;
 			cursor: pointer;
 		}
 
@@ -219,7 +205,7 @@
 		.headshot {
 			padding: 1rem 0.8rem;
 			border: 1px solid var(--line);
-			border-radius: 12px;
+			border-radius: 8px;
 			background: #ffffff;
 			text-align: center;
 		}
@@ -231,13 +217,11 @@
 			border-radius: 50%;
 			overflow: hidden;
 			border: 1px dashed var(--line);
-			background: var(--bg-soft);
+			background: var(--tint);
 			display: grid;
 			place-items: center;
-			font-family: 'Sora', sans-serif;
-			font-size: 0.6rem;
-			letter-spacing: 0.1em;
-			text-transform: uppercase;
+			font-family: var(--sans);
+			font-size: 0.82rem;
 			color: var(--ink-soft);
 		}
 
@@ -248,7 +232,7 @@
 		}
 
 		.headshot h3 {
-			font-family: 'Sora', sans-serif;
+			font-family: var(--sans);
 			font-size: 0.85rem;
 			color: var(--ink);
 		}
@@ -264,18 +248,16 @@
 		.small-btn {
 			padding: 0.35rem 0.7rem;
 			border: 1px solid var(--line);
-			border-radius: 999px;
+			border-radius: 6px;
 			background: var(--surface);
-			color: var(--teal-deep);
-			font-family: 'Sora', sans-serif;
-			font-size: 0.6rem;
+			color: var(--navy);
+			font-family: var(--sans);
+			font-size: 0.82rem;
 			font-weight: 600;
-			letter-spacing: 0.08em;
-			text-transform: uppercase;
 			cursor: pointer;
 		}
 
-		.small-btn:hover { border-color: var(--teal); }
+		.small-btn:hover { border-color: var(--navy); }
 		.small-btn:disabled { opacity: 0.5; cursor: wait; }
 		.small-btn input { display: none; }
 
@@ -288,7 +270,7 @@
 			border-radius: 10px;
 			background: var(--surface);
 			color: var(--ink);
-			font-family: 'Manrope', sans-serif;
+			font-family: var(--sans);
 			font-size: 0.85rem;
 			line-height: 1.5;
 			text-align: left;
@@ -297,8 +279,8 @@
 		}
 
 		.bio-input:focus {
-			border-color: rgba(31,136,200,0.55);
-			box-shadow: 0 0 0 3px rgba(31,136,200,0.15);
+			border-color: rgba(20,41,74,0.55);
+			box-shadow: 0 0 0 3px rgba(20,41,74,0.15);
 		}
 
 		.bio-status {
@@ -319,7 +301,7 @@
 <body>
 
 	<nav>
-		<a class="nav-logo" href="index.html">Master <span>Arts</span> Festivals</a>
+		<a class="nav-logo" href="index.html"><img src="Logo.png" alt="" />Master Arts Festivals</a>
 		<ul>
 			<li><a href="index.html">Home</a></li>
 			<li><a href="about.html">About</a></li>
@@ -334,7 +316,6 @@
 
 		<!-- Signed out -->
 		<section class="login-panel" id="login-view">
-			<p class="login-eyebrow">Team Portal</p>
 			<h1 class="login-title">Admin Login</h1>
 			<p class="login-sub">Sign in to add photos to the gallery.</p>
 
@@ -362,7 +343,6 @@
 		<section class="login-panel wide" id="upload-view" hidden>
 			<div class="panel-top">
 				<div>
-					<p class="login-eyebrow">Team Portal</p>
 					<h1 class="login-title">Add Photos</h1>
 					<p class="login-sub">Signed in as <strong id="user-email"></strong>. Photos appear on the site right away.</p>
 				</div>
@@ -380,7 +360,7 @@
 					<label for="placement">Where should these go?</label>
 					<select id="placement">
 						<option value="">Photos page only</option>
-						<option value="home-team/">Home page: team photos</option>
+						<option value="home-team/">Home page: team photo (newest one shows)</option>
 						<option value="diagrams/">Home page: rocket diagrams</option>
 						<option value="outreach/">Programs page: outreach photos</option>
 					</select>
